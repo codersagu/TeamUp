@@ -1,0 +1,43 @@
+/* Custom CSS Grid/Flexbox Layout & Design Tokens (matching HTML/CSS slide architecture) */
+:root {
+  --teamup-primary: #0f4c81;
+  --teamup-teal: #0d9488;
+  --teamup-accent: #f59e0b;
+  --teamup-surface: #ffffff;
+  --teamup-border: #e2e8f0;
+}
+
+.teamup-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.teamup-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.25rem;
+}
+
+.teamup-flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.teamup-hero-gradient {
+  background: linear-gradient(135deg, #0b2545 0%, #0f4c81 55%, #0d9488 100%);
+}
+
+.teamup-glass-badge {
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+@media (max-width: 640px) {
+  .teamup-card-grid {
+    grid-template-columns: 1fr;
+  }
+}
