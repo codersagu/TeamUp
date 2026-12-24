@@ -1,7 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { io, type Socket } from 'socket.io-client';
 import type { NotificationItem } from '../types';
-import { apiRequest, getStoredToken } from '../utils/api';
+import { apiRequest, getSocketBaseUrl, getStoredToken } from '../utils/api';
 import { useAuth } from './AuthContext';
 
 interface SocketContextValue {
@@ -44,7 +44,7 @@ export function SocketProvider({ children }: { children: React.ReactNode }) {
       return;
     }
 
-    const client = io('/', {
+    const client = io(getSocketBaseUrl(), {
       auth: { token },
       transports: ['websocket', 'polling'],
     });

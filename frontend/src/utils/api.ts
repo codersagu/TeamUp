@@ -1,4 +1,9 @@
-const API_BASE = '/api';
+const RAW_BASE = (import.meta.env.VITE_API_URL as string | undefined)?.trim().replace(/\/+$/, '') || '';
+const API_BASE = RAW_BASE ? `${RAW_BASE}/api` : '/api';
+
+export function getSocketBaseUrl(): string {
+  return RAW_BASE || '/';
+}
 
 export function getStoredToken(): string | null {
   return localStorage.getItem('teamup_token');
